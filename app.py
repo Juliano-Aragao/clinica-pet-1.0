@@ -1,9 +1,6 @@
 from tabulate import tabulate
 import os
 
-
-
-
 codigo_tutor = 1004
 codigo_pet = 5003
 
@@ -76,19 +73,19 @@ def listar_tutor():
 
 def buscar_cod_tutor():
     try:
-        codigo = int(input("Código do tutor: "))  # entrada como int
+        codigo = int(input("Código do tutor: "))  
     except ValueError:
         print("Digite apenas números!")
         return None
 
     resultado = next(
-        (tutor for tutor in dados_tutor if tutor.get("cod_tutor") == codigo),  # chave correta
+        (tutor for tutor in dados_tutor if tutor.get("cod_tutor") == codigo),  
         None
     )
 
     if resultado:
         print("Tutor encontrado:", resultado["nome_tutor"])
-        return int(resultado["cod_tutor"])  # garante retorno como int
+        return int(resultado["cod_tutor"])  
     else:
         print("Nenhum tutor encontrado com esse código.")
         return None
@@ -100,7 +97,7 @@ def cadastrar_pet():
     codigo_pet = int(codigo_pet)
     nome = input("Nome do pet: ")
 
-    codigo_tutor = buscar_cod_tutor()  # recebe o retorno da função
+    codigo_tutor = buscar_cod_tutor() 
 
     if codigo_tutor is None:
         print("Não foi possível cadastrar o pet sem tutor válido.")
@@ -111,8 +108,6 @@ def cadastrar_pet():
         "nome_pet": nome,
         "cod_tutor": codigo_tutor
     }
-
-   
 
     #print("Pet cadastrado com sucesso:", novo_pet)
 
@@ -174,7 +169,7 @@ def menu():
         opcao = input("\nEscolha a opção: ")
 
         if opcao in opcoes:
-            opcoes[opcao]()  # chama a função correspondente
+            opcoes[opcao]() 
             input("Digite enter para continuar")
         elif opcao == "6":
             print("Saindo do sistema...")
